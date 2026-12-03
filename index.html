@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RMIPR Assignment Topic Registration</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #f3f6fb;
+      color: #0f172a;
+    }
+    .card {
+      background: #ffffff;
+      border: 1px solid #e6ebf2;
+      border-radius: 16px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+    }
+    .input-field {
+      width: 100%;
+      border: 1px solid #dce3ec;
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 0.925rem;
+      color: #1e293b;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .input-field::placeholder {
+      color: #94a3b8;
+    }
+    .input-field:focus {
+      outline: none;
+      border-color: #1e3163;
+      box-shadow: 0 0 0 3px rgba(30, 49, 99, 0.1);
+    }
+    .btn-primary {
+      background-color: #1c2e63;
+      color: #ffffff;
+      font-weight: 600;
+      border-radius: 10px;
+      padding: 13px 20px;
+      width: 100%;
+      transition: background-color 0.15s ease;
+    }
+    .btn-primary:hover {
+      background-color: #15234d;
+    }
+    .btn-primary:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+  </style>
+</head>
+<body class="min-h-screen py-6 px-4 sm:px-6">
+  <main class="max-w-3xl mx-auto space-y-5">
+
+    <!-- Header Card -->
+    <section class="card p-6 sm:p-7 flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
+      <div>
+        <h1 class="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
+          RMIPR Assignment Topic Registration
+        </h1>
+        <p class="text-sm text-slate-600 mt-1.5 leading-relaxed max-w-xl">
+          Check the registered RMIPR assignment topics before selecting yours. Each topic can be registered by only one student.
+        </p>
+      </div>
+      <button
+        id="shareBtn"
+        type="button"
+        class="self-start inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-slate-100 hover:bg-slate-200/80 text-slate-700 text-xs font-medium transition shrink-0"
+      >
+        <svg class="w-3.5 h-3.5 text-slate-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <circle cx="18" cy="5" r="3"></circle>
+          <circle cx="6" cy="12" r="3"></circle>
+          <circle cx="18" cy="19" r="3"></circle>
+          <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+          <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+        </svg>
+        <span id="shareBtnText">Share Link</span>
+      </button>
+    </section>
+
+    <!-- Registration Form Card -->
+    <section class="card p-6 sm:p-7">
+      <h2 class="text-lg font-bold text-slate-900 mb-5">Register Your Topic</h2>
+
+      <div id="alertBox" class="hidden mb-4 p-3.5 rounded-lg text-sm font-medium"></div>
+
+      <form id="registrationForm" class="space-y-4">
+        <div>
+          <label for="studentName" class="block text-xs font-semibold text-slate-800 mb-1.5">
+            Student Name
+          </label>
+          <input
+            type="text"
+            id="studentName"
+            required
+            placeholder="Enter your full name"
+            class="input-field"
+          />
+        </div>
+
+        <div>
+          <label for="usn" class="block text-xs font-semibold text-slate-800 mb-1.5">
+            USN
+          </label>
+          <input
+            type="text"
+            id="usn"
+            required
+            placeholder="ENTER YOUR USN"
+            class="input-field uppercase"
+          />
+        </div>
+
+        <div>
+          <label for="topic" class="block text-xs font-semibold text-slate-800 mb-1.5">
+            Assignment Topic
+          </label>
+          <input
+            type="text"
+            id="topic"
+            required
+            placeholder="Enter your chosen assignment topic"
+            class="input-field"
+          />
+        </div>
+
+        <div class="pt-2">
+          <button type="submit" id="submitBtn" class="btn-primary text-sm">
+            Submit Topic
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Already Selected Topics Card -->
+    <section class="card p-6 sm:p-7">
+      <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">
+        <div>
+          <h2 class="text-lg font-bold text-slate-900">Already Selected Topics</h2>
+          <p class="text-sm text-slate-600 mt-1">
+            These RMIPR assignment topics are already registered. Please choose a different one.
+          </p>
+        </div>
+        <button
+          id="exportBtn"
+          type="button"
+          class="self-start inline-flex items-center gap-2 px-3.5 py-2 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-medium transition shrink-0"
+        >
+          <svg class="w-3.5 h-3.5 text-slate-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          Export CSV
+        </button>
+      </div>
+
+      <!-- Counter & Search Row -->
+      <div class="mt-5 pt-4 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <span id="topicCountBadge" class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-800">
+            0 topics registered
+          </span>
+          <span class="inline-flex items-center gap-1.5 text-xs text-slate-500 font-medium">
+            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+            Live
+          </span>
+        </div>
+
+        <div class="relative w-full sm:w-64">
+          <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input
+            type="text"
+            id="searchInput"
+            placeholder="Search topic, name, USN..."
+            class="w-full pl-9 pr-3 py-1.5 text-xs border border-slate-200 rounded-lg focus:outline-none focus:border-indigo-900"
+          />
+        </div>
+      </div>
+
+      <!-- List Container -->
+      <div id="topicsListContainer" class="mt-5">
+        <div id="emptyState" class="py-10 text-center">
+          <p class="text-sm font-semibold text-slate-600">No topics registered yet.</p>
+          <p class="text-xs text-slate-400 mt-1">Be the first student to submit an RMIPR assignment topic above!</p>
+        </div>
+        <div id="topicsTableWrapper" class="hidden overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-slate-200 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+                <th class="py-2.5 px-3">#</th>
+                <th class="py-2.5 px-3">USN</th>
+                <th class="py-2.5 px-3">Student Name</th>
+                <th class="py-2.5 px-3">Assignment Topic</th>
+              </tr>
+            </thead>
+            <tbody id="topicsTableBody" class="divide-y divide-slate-100 text-sm"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // PASTE YOUR FIREBASE REALTIME DATABASE URL BELOW (without trailing slash)
+    const FIREBASE_DB_URL = "
+https://rmipr-registration-default-rtdb.firebaseio.com";
+
+    let registrations = [];
+
+    const form = document.getElementById("registrationForm");
+    const alertBox = document.getElementById("alertBox");
+    const submitBtn = document.getElementById("submitBtn");
+    const topicCountBadge = document.getElementById("topicCountBadge");
+    const emptyState = document.getElementById("emptyState");
+    const topicsTableWrapper = document.getElementById("topicsTableWrapper");
+    const topicsTableBody = document.getElementById("topicsTableBody");
+    const searchInput = document.getElementById("searchInput");
+
+    function showAlert(message, isError = false) {
+      alertBox.textContent = message;
+      alertBox.className = `mb-4 p-3.5 rounded-lg text-sm font-medium ${
+        isError ? "bg-red-50 text-red-700 border border-red-200" : "bg-emerald-50 text-emerald-700 border border-emerald-200"
+      }`;
+      alertBox.classList.remove("hidden");
+      setTimeout(() => alertBox.classList.add("hidden"), 5000);
+    }
+
+    function normalizeText(str) {
+      return str.trim().toLowerCase().replace(/\s+/g, " ");
+    }
+
+    async function fetchRegistrations() {
+      if (!FIREBASE_DB_URL || FIREBASE_DB_URL === "
+https://rmipr-registration-default-rtdb.firebaseio.com") {
+        showAlert("Setup required: Replace 
+https://rmipr-registration-default-rtdb.firebaseio.com in index.html with your Firebase Realtime Database URL.", true);
+        return;
+      }
+      try {
+        const res = await fetch(`${FIREBASE_DB_URL}/registrations.json`);
+        const data = await res.json();
+        if (data) {
+          registrations = Object.entries(data)
+            .map(([id, val]) => ({ id, ...val }))
+            .sort((a, b) => (a.timestamp || 0) - (b.timestamp || 0));
+        } else {
+          registrations = [];
+        }
+        renderList();
+      } catch (err) {
+        console.error("Fetch error:", err);
+      }
+    }
+
+    function renderList() {
+      const query = normalizeText(searchInput.value);
+      const filtered = registrations.filter(item =>
+        normalizeText(item.name).includes(query) ||
+        normalizeText(item.usn).includes(query) ||
+        normalizeText(item.topic).includes(query)
+      );
+
+      const total = registrations.length;
+      topicCountBadge.textContent = `${total} ${total === 1 ? "topic" : "topics"} registered`;
+
+      if (filtered.length === 0) {
+        emptyState.classList.remove("hidden");
+        topicsTableWrapper.classList.add("hidden");
+        emptyState.querySelector("p").textContent = total === 0 ? "No topics registered yet." : "No matching topics found.";
+        return;
+      }
+
+      emptyState.classList.add("hidden");
+      topicsTableWrapper.classList.remove("hidden");
+
+      topicsTableBody.innerHTML = filtered.map((item, idx) => `
+        <tr class="hover:bg-slate-50/80 transition">
+          <td class="py-3 px-3 text-slate-400 font-medium">${idx + 1}</td>
+          <td class="py-3 px-3 font-semibold text-slate-800 whitespace-nowrap">${escapeHtml(item.usn)}</td>
+          <td class="py-3 px-3 text-slate-700">${escapeHtml(item.name)}</td>
+          <td class="py-3 px-3 text-slate-900 font-medium">${escapeHtml(item.topic)}</td>
+        </tr>
+      `).join("");
+    }
+
+    function escapeHtml(text) {
+      const div = document.createElement("div");
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!FIREBASE_DB_URL || FIREBASE_DB_URL === "YOUR_FIREBASE_DATABASE_URL") {
+        showAlert("Please add your Firebase Database URL in the code before submitting.", true);
+        return;
+      }
+
+      const name = document.getElementById("studentName").value.trim();
+      const usn = document.getElementById("usn").value.trim().toUpperCase();
+      const topic = document.getElementById("topic").value.trim();
+
+      if (!name || !usn || !topic) return;
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Checking & Submitting...";
+
+      try {
+        // Fetch latest records before writing to prevent race conditions
+        await fetchRegistrations();
+
+        const duplicateUsn = registrations.some(r => normalizeText(r.usn) === normalizeText(usn));
+        if (duplicateUsn) {
+          showAlert(`USN "${usn}" has already registered a topic.`, true);
+          return;
+        }
+
+        const duplicateTopic = registrations.some(r => normalizeText(r.topic) === normalizeText(topic));
+        if (duplicateTopic) {
+          showAlert(`The topic "${topic}" is already taken. Please choose a different topic.`, true);
+          return;
+        }
+
+        const response = await fetch(`${FIREBASE_DB_URL}/registrations.json`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            name,
+            usn,
+            topic,
+            timestamp: Date.now()
+          })
+        });
+
+        if (!response.ok) throw new Error("Failed to save registration");
+
+        form.reset();
+        showAlert("Topic registered successfully!");
+        await fetchRegistrations();
+      } catch (err) {
+        showAlert("Error submitting registration. Please check your connection and try again.", true);
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Submit Topic";
+      }
+    });
+
+    searchInput.addEventListener("input", renderList);
+
+    document.getElementById("shareBtn").addEventListener("click", async () => {
+      const shareBtnText = document.getElementById("shareBtnText");
+      try {
+        await navigator.clipboard.writeText(window.location.href);
+        shareBtnText.textContent = "Copied!";
+        setTimeout(() => (shareBtnText.textContent = "Share Link"), 2000);
+      } catch {
+        prompt("Copy this link to share:", window.location.href);
+      }
+    });
+
+    document.getElementById("exportBtn").addEventListener("click", () => {
+      if (registrations.length === 0) {
+        showAlert("No registered topics to export yet.", true);
+        return;
+      }
+      const headers = ["Sl. No.", "USN", "Student Name", "Assignment Topic"];
+      const rows = registrations.map((r, i) => [
+        i + 1,
+        `"${r.usn.replace(/"/g, '""')}"`,
+        `"${r.name.replace(/"/g, '""')}"`,
+        `"${r.topic.replace(/"/g, '""')}"`
+      ]);
+      const csvContent = [headers.join(","), ...rows.map(e => e.join(","))].join("\n");
+      const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = "RMIPR_Assignment_Topics.csv";
+      link.click();
+      URL.revokeObjectURL(url);
+    });
+
+    // Initial load and auto-refresh every 4 seconds for live sync
+    fetchRegistrations();
+    setInterval(fetchRegistrations, 4000);
+  </script>
+</body>
+</html>
